@@ -105,7 +105,7 @@ export default function SearchTopic({
         )}
 
         {/* if search gave 0 results: */}
-        {topics.length > 0 && filteredTopics.length === 0 && (
+        {status === StatusEnum.fetched && filteredTopics.length === 0 && (
           <NoResults createCallback={createCallback} />
         )}
         {/* if error */}

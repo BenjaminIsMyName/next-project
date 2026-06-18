@@ -32,6 +32,11 @@ export default function CreateOrEditTopic({
   };
 
   const [status, setStatus] = useState(StatusEnum.init);
+  const hasTopicText =
+    inputsData["english"].trim().length > 0 ||
+    inputsData["hebrew"].trim().length > 0;
+  const hasTopicError =
+    topicError(inputsData["english"]) || topicError(inputsData["hebrew"]);
 
   async function submitNewTopic() {
     setStatus(StatusEnum.loading);
@@ -90,18 +95,14 @@ export default function CreateOrEditTopic({
       <div>
         <button
           onClick={submitNewTopic}
-          disabled={
-            topicError(inputsData["english"]) ||
-            topicError(inputsData["hebrew"]) ||
-            status === StatusEnum.loading
-          }
+          disabled={hasTopicError || status === StatusEnum.loading}
           type="button"
           className={`disabled:opacity-60 disabled:cursor-not-allowed mb-9 w-[80%] m-auto block bg-third-color p-2 mt-2 text-main-color transition-all 
         ${status === StatusEnum.loading ? "bg-opacity-80 rounded-lg" : ""}`}
         >
           {status === StatusEnum.loading
             ? t("loading", { ns: "common" }) + "..."
-            : title.length === 0
+            : !hasTopicText
             ? t("write-something", { ns: "common" }) + "..."
             : status === StatusEnum.error
             ? t("try-again", { ns: "common" })
