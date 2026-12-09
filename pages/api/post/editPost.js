@@ -33,7 +33,7 @@ export default async function handler(req, res) {
 
   try {
     await db.collection("posts").updateOne(
-      { _id: ObjectId(postId) },
+      { _id: new ObjectId(postId) },
       {
         $set: {
           title: newTitle,

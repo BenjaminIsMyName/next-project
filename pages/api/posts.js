@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   try {
     let pipeline = [
       {
-        $match: { _id: { $nin: EXIST.map(o => ObjectId(o)) } },
+        $match: { _id: { $nin: EXIST.map(o => new ObjectId(o)) } },
       },
     ];
 
@@ -36,9 +36,9 @@ export default async function handler(req, res) {
         {
           $match: {
             $and: [
-              { _id: { $nin: EXIST.map(o => ObjectId(o)) } },
+              { _id: { $nin: EXIST.map(o => new ObjectId(o)) } },
               {
-                topics: { $in: [ObjectId(topicId)] },
+                topics: { $in: [new ObjectId(topicId)] },
               },
             ],
           },

@@ -67,7 +67,7 @@ export async function getStaticProps(ctx) {
 
   try {
     var { db } = await connectToDatabase();
-    var topic = await db.collection("topics").findOne({ _id: ObjectId(id) });
+    var topic = await db.collection("topics").findOne({ _id: new ObjectId(id) });
     if (!topic) {
       // null if not found
       return {

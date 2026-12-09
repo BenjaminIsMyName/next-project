@@ -61,10 +61,10 @@ export default async function handler(req, res) {
       type,
       title,
       postCreationDate: new Date(),
-      uploaderId: ObjectId(user._id),
+      uploaderId: new ObjectId(user._id),
       comments: [],
       likes: [],
-      topics: topics.map(id => ObjectId(id)),
+      topics: topics.map(id => new ObjectId(id)),
     });
   } catch (err) {
     console.log("error", err);

@@ -79,7 +79,7 @@ export async function getServerSideProps(ctx) {
       .collection("posts")
       .aggregate([
         {
-          $match: { _id: ObjectId(ctx.params.id) },
+          $match: { _id: new ObjectId(ctx.params.id) },
         },
         {
           $lookup: {

@@ -34,7 +34,7 @@ export default async function handler(req, res) {
 
   try {
     await db.collection("topics").updateOne(
-      { _id: ObjectId(id) },
+      { _id: new ObjectId(id) },
       {
         $set: {
           hebrew,

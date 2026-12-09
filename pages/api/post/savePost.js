@@ -37,13 +37,13 @@ export default async function handler(req, res) {
             saved: {
               $cond: [
                 {
-                  $in: [ObjectId(postId), "$saved"],
+                  $in: [new ObjectId(postId), "$saved"],
                 },
                 {
-                  $setDifference: ["$saved", [ObjectId(postId)]],
+                  $setDifference: ["$saved", [new ObjectId(postId)]],
                 },
                 {
-                  $concatArrays: ["$saved", [ObjectId(postId)]],
+                  $concatArrays: ["$saved", [new ObjectId(postId)]],
                 },
               ],
             },
