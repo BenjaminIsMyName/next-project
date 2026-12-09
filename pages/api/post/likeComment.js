@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     if (like) {
       // add like
       await db.collection("posts").updateOne(
-        { _id: ObjectId(postId), "comments.id": commentId },
+        { _id: new ObjectId(postId), "comments.id": commentId },
         {
           // $addToSet will only add the id if it doesn't already exist.
           // This is to prevent the same user from liking the same comment twice by sending two api requests quickly.
@@ -35,17 +35,17 @@ export default async function handler(req, res) {
           // because the "likeInComment" variable will be false for both calls.
           // this problem is known as Race Condition.
           $addToSet: {
-            "comments.$.liked": ObjectId(user._id),
+            "comments.$.liked": new ObjectId(user._id),
           },
         }
       );
     } else {
       // remove the like
       await db.collection("posts").updateOne(
-        { _id: ObjectId(postId), "comments.id": commentId },
+        { _id: new ObjectId(postId), "comments.id": commentId },
         {
           $pull: {
-            "comments.$.liked": ObjectId(user._id),
+            "comments.$.liked": new ObjectId(user._id),
           },
         }
       );

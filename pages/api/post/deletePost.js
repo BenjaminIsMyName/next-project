@@ -56,7 +56,10 @@ export default async function handler(req, res) {
   try {
     var post = await db
       .collection("posts")
-      .findOneAndDelete({ _id: ObjectId(postId) });
+      .findOneAndDelete(
+        { _id: new ObjectId(postId) },
+        { includeResultMetadata: true }
+      );
   } catch (err) {
     console.log(`error ${err}`);
     res.status(503).send({ error: `failed to delete post from DB: ${err}` });

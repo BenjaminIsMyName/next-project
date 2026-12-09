@@ -32,11 +32,11 @@ export default async function handler(req, res) {
   let date = new Date();
   try {
     let { modifiedCount } = await db.collection("posts").updateOne(
-      { _id: ObjectId(postId) },
+      { _id: new ObjectId(postId) },
       {
         $push: {
           comments: {
-            user: ObjectId(user._id),
+            user: new ObjectId(user._id),
             text: comment,
             liked: [],
             date,

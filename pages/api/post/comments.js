@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   try {
     const { db } = await connectToDatabase();
     // todo: get the post, but do JOIN so we'll have the name of the person that commented
-    var post = await db.collection("posts").findOne({ _id: ObjectId(postId) });
+    var post = await db.collection("posts").findOne({ _id: new ObjectId(postId) });
 
     // var post = await db.collection("posts").aggregate(pipeline).toArray();
     // user: new ObjectId("631daa4056c5b36fd617cef7"),
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       let userAuthor = await db
         .collection("users")
         .findOne(
-          { _id: ObjectId(post.comments[i].user) },
+          { _id: new ObjectId(post.comments[i].user) },
           { projection: { name: 1, _id: 0 } }
         );
       let didLike = post.comments[i].liked.find(id => id.equals(user?._id))

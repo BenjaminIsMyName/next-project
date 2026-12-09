@@ -74,7 +74,8 @@ export default async function handler(req, res) {
             didLogOut: false,
           },
         },
-      }
+      },
+      { includeResultMetadata: true }
     );
   } catch (err) {
     console.log(`error ${err}`);
