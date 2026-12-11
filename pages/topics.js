@@ -29,13 +29,13 @@ export default function Topics({ topics }) {
       </Head>
       <motion.div layout className="feed flex flex-col gap-3 mt-3 md:mt-0">
         {parsedTopics.map(t => (
-          <Link key={t._id} href={`/topic/${t._id}`}>
-            <a
-              className="block text-option-text-color bg-second-color p-3 mx-2 md:mx-0 shadow-sm shadow-shadows-color 
+          <Link
+            key={t._id}
+            href={`/topic/${t._id}`}
+            className="block text-option-text-color bg-second-color p-3 mx-2 md:mx-0 shadow-sm shadow-shadows-color
             hover:bg-third-color hover:bg-opacity-50 transition-[opacity,background-color]"
-            >
-              {locale === "en" ? t.english : t.hebrew}
-            </a>
+          >
+            {locale === "en" ? t.english : t.hebrew}
           </Link>
         ))}
       </motion.div>

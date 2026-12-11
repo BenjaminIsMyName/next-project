@@ -385,15 +385,12 @@ export default function Post({
                   query: { post: localPost?._id, topic: query.topic },
                 }}
                 as={localPost ? `/post/${localPost?._id}` : "/"}
+                aria-label={t("aria-labels.open-post", { ns: "common" })}
+                className={`w-[30px] h-[30px] p-2 transition-[padding] hover:p-1 duration-300 bg-opacity-0 border-0 [&_svg]:fill-option-text-color ${
+                  localPost?._id ? "" : "animate-skeleton"
+                }`}
               >
-                <a
-                  aria-label={t("aria-labels.open-post", { ns: "common" })}
-                  className={`w-[30px] h-[30px] p-2 transition-[padding] hover:p-1 duration-300 bg-opacity-0 border-0 [&_svg]:fill-option-text-color ${
-                    localPost?._id ? "" : "animate-skeleton"
-                  }`}
-                >
-                  {localPost?._id && <OpenFullIcon />}
-                </a>
+                {localPost?._id && <OpenFullIcon />}
               </Link>
             )}
           </header>
@@ -457,11 +454,9 @@ export default function Post({
                   }}
                   as={localPost ? `/post/${localPost?._id}` : "/"}
                 >
-                  <a>
-                    <div className="bg-main-color/50 text-center p-4 hover:bg-third-color/50 transition-colors">
-                      <span>SEE ARTICLE</span>
-                    </div>
-                  </a>
+                  <div className="bg-main-color/50 text-center p-4 hover:bg-third-color/50 transition-colors">
+                    <span>SEE ARTICLE</span>
+                  </div>
                 </Link>
               )}
             </div>
