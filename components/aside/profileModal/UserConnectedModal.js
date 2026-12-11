@@ -125,8 +125,9 @@ export default function UserConnectedModal({ logOut, closeModals }) {
             as={router.asPath} // the same path as the current page
             locale={"he"}
             scroll={false}
+            className={`${locale === "he" ? "!underline" : ""}`}
           >
-            <a className={`${locale === "he" ? "!underline" : ""}`}>עברית</a>
+            עברית
           </Link>
           <Link
             href={{
@@ -135,19 +136,20 @@ export default function UserConnectedModal({ logOut, closeModals }) {
             as={router.asPath} // the same path as the current page
             locale={"en"}
             scroll={false}
+            className={`${locale === "en" ? "!underline" : ""}`}
           >
-            <a className={`${locale === "en" ? "!underline" : ""}`}>English</a>
+            English
           </Link>
         </div>
 
         {user.isAdmin && (
-          <Link href={"/admin"} scroll={false}>
-            <a
-              onClick={() => closeModals()}
-              className={`block no-underline text-option-text-color text-center p-10 bg-third-color bg-opacity-30 mt-4`}
-            >
-              {t("admin-page")}
-            </a>
+          <Link
+            href={"/admin"}
+            scroll={false}
+            onClick={() => closeModals()}
+            className={`block no-underline text-option-text-color text-center p-10 bg-third-color bg-opacity-30 mt-4`}
+          >
+            {t("admin-page")}
           </Link>
         )}
 

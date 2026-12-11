@@ -38,16 +38,16 @@ export default function GoToComments({
         },
       }}
       as={localPost ? `/post/${localPost?._id}` : "/"}
+      className="flex justify-center"
+      tabIndex={-1}
     >
-      <a className="flex justify-center" tabIndex={-1}>
-        <button
-          aria-label={t("aria-labels.comment", { ns: "common" })}
-          className={`bg-opacity-0 border-0`}
-          type="button"
-        >
-          <CommentIcon />
-        </button>
-      </a>
+      <button
+        aria-label={t("aria-labels.comment", { ns: "common" })}
+        className={`bg-opacity-0 border-0`}
+        type="button"
+      >
+        <CommentIcon />
+      </button>
     </Link>
   );
 }

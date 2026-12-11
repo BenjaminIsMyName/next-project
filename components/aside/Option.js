@@ -7,11 +7,12 @@ export default function Option({ text, link, onClick, icon, newTab }) {
   const router = useRouter();
   const isSelected = router.route === link;
   return (
-    <Link href={link} scroll={false}>
-      <a
-        target={newTab ? "_blank" : "_self"}
-        onClick={onClick}
-        className={`first-of-type:mt-5 rounded-e-full block w-[90%]
+    <Link
+      href={link}
+      scroll={false}
+      target={newTab ? "_blank" : "_self"}
+      onClick={onClick}
+      className={`first-of-type:mt-5 rounded-e-full block w-[90%]
         my-[5px] mx-auto py-[13px] px-[20px]
         text-option-text-color md:text-[1.3rem] text-[1rem] no-underline relative
         transition[font-size] duration-500 ease-[ease]
@@ -28,25 +29,24 @@ export default function Option({ text, link, onClick, icon, newTab }) {
         }
 
        ${isSelected ? "[&_svg]:animate-go-in" : ""} `}
-      >
-        <div
-          className={`z-50 flex gap-5 relative items-center [&_svg]:w-[25px] [&_svg]:h-[25px] md:[&_svg]:w-[35px] md:[&_svg]:h-[35px]
+    >
+      <div
+        className={`z-50 flex gap-5 relative items-center [&_svg]:w-[25px] [&_svg]:h-[25px] md:[&_svg]:w-[35px] md:[&_svg]:h-[35px]
         [&_svg]:transition-all [&_svg]:duration-500 [&_svg]:ease-[ease] ${
           isSelected
             ? "[&_svg]:fill-third-color"
             : "[&_svg]:fill-option-text-color"
         }`}
-        >
-          <IconComponent />
-          <span>{text}</span>
-        </div>
-        {router.route === link && (
-          <motion.div
-            layoutId="selected"
-            className="absolute inset-0 bg-main-color z-10 rounded-e-full"
-          ></motion.div>
-        )}
-      </a>
+      >
+        <IconComponent />
+        <span>{text}</span>
+      </div>
+      {router.route === link && (
+        <motion.div
+          layoutId="selected"
+          className="absolute inset-0 bg-main-color z-10 rounded-e-full"
+        ></motion.div>
+      )}
     </Link>
   );
 }
