@@ -47,6 +47,9 @@
   "overrides": {
     "next-pwa": {
       "workbox-webpack-plugin": "7.4.1"
+    },
+    "cookies-next": {
+      "cookie": "0.7.2"
     }
   }
 }
