@@ -50,6 +50,9 @@
     },
     "cookies-next": {
       "cookie": "0.7.2"
+    },
+    "workbox-build": {
+      "glob": "14.0.6"
     }
   }
 }
